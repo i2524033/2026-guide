@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnivorous Plant Encyclopedia</title>
+    <!-- Google Fonts: Quicksand for a friendly, rounded sans-serif look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f1faf0;
+            --text-dark: #1f5e49;
+            --text-muted: #527e6e;
+            --accent-green: #207354;
+            
+            --venus-color: #f95ea4;
+            --venus-grad-start: #78ffd6;
+            --venus-grad-end: #a8ff78;
+            --venus-card-bg: linear-gradient(180deg, #fbe9f3 0%, #e6faf2 100%);
+            
+            --sundew-color: #b366d9;
+            --sundew-grad-start: #ff9966;
+            --sundew-grad-end: #ff5e62;
+            --sundew-card-bg: linear-gradient(180deg, #f4eafd 0%, #e8f9f2 100%);
+            
+            --pitcher-color: #3ca2a2;
+            --pitcher-grad-start: #fbd3e9;
+            --pitcher-grad-end: #bb377d;
+            --pitcher-card-bg: linear-gradient(180deg, #e4f7f6 0%, #e2f5ee 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 40px 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Decorative Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(5px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .orb-1 { width: 120px; height: 120px; background: #fbc6d9; top: 8%; right: -30px; }
+        .orb-2 { width: 80px; height: 80px; background: #e2cdf4; top: 32%; left: -20px; }
+        .orb-3 { width: 140px; height: 140px; background: #cce9f5; top: 62%; right: -40px; }
+        .orb-4 { width: 90px; height: 90px; background: #e3f5cf; bottom: 10%; left: 10%; }
+
+        header {
+            max-width: 650px;
+            margin: 0 auto 40px;
+            text-align: left;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .logo svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent-green);
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-bottom: 10px;
+        }
+
+        .main-title span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        /* Card Section Layout */
+        .plant-section {
+            max-width: 650px;
+            margin: 0 auto 80px;
+            position: relative;
+        }
+
+        /* Plant Header and Graphic */
+        .plant-header {
+            text-align: center;
+            margin-bottom: -40px; /* pull card up */
+            position: relative;
+            z-index: 2;
+        }
+
+        .plant-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .plant-name.venus { color: var(--venus-color); }
+        .plant-name.sundew { color: var(--sundew-color); }
+        .plant-name.pitcher { color: var(--pitcher-color); }
+
+        .graphic-container {
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Large colorful bubble behind illustration */
+        .bubble-bg {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .venus .bubble-bg {
+            background: linear-gradient(135deg, #4edbc5 0%, #a8ff78 100%);
+        }
+        .sundew .bubble-bg {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+        .pitcher .bubble-bg {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .plant-illustration {
+            width: 240px;
+            height: 240px;
+            object-fit: contain;
+            z-index: 2;
+            position: relative;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.12));
+            transition: transform 0.3s ease;
+        }
+
+        .graphic-container:hover .plant-illustration {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        /* Detail Card */
+        .details-card {
+            background: #fff;
+            border-radius: 40px;
+            padding: 70px 40px 40px; /* top padding larger to offset overlapping graphic */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .venus-card { background: var(--venus-card-bg); }
+        .sundew-card { background: var(--sundew-card-bg); }
+        .pitcher-card { background: var(--pitcher-card-bg); }
+
+        .info-group {
+            margin-bottom: 25px;
+        }
+
+        .info-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-bottom: 8px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+
+        .info-list li::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .venus-card .info-list li::before { background-color: var(--venus-color); }
+        .sundew-card .info-list li::before { background-color: var(--sundew-color); }
+        .pitcher-card .info-list li::before { background-color: var(--pitcher-color); }
+
+        .info-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+
+        /* Floating tiny accent spheres on cards */
+        .card-accent-dot {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        /* Back to top button */
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            margin: 60px 0 40px;
+        }
+
+        .btn-top {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 180px;
+            height: 54px;
+            border-radius: 27px;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(142, 197, 252, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(142, 197, 252, 0.6);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .main-title {
+                font-size: 1.8rem;
+            }
+            .main-title span {
+                font-size: 1.5rem;
+            }
+            .plant-name {
+                font-size: 2rem;
+            }
+            .graphic-container {
+                width: 260px;
+                height: 260px;
+            }
+            .bubble-bg {
+                width: 220px;
+                height: 220px;
+            }
+            .plant-illustration {
+                width: 180px;
+                height: 180px;
+            }
+            .details-card {
+                padding: 50px 24px 30px;
+                border-radius: 30px;
+            }
+            body {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative floating elements -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            <!-- Atom-like Carnipedia Logo -->
+            <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="10"/>
+                <ellipse cx="50" cy="50" rx="35" ry="12" transform="rotate(30 50 50)" fill="none" stroke="currentColor" stroke-width="6"/>
+                <ellipse cx="50" cy="50" rx="35" ry="12" transform="rotate(90 50 50)" fill="none" stroke="currentColor" stroke-width="6"/>
+                <ellipse cx="50" cy="50" rx="35" ry="12" transform="rotate(150 50 50)" fill="none" stroke="currentColor" stroke-width="6"/>
+            </svg>
+            Carnipedia
+        </div>
+        <h1 class="main-title">
+            Carnivorous Plant<br>Encyclopedia
+            <span>Top 3 Popular Species</span>
+        </h1>
+    </header>
+
+    <!-- 1. VENUS FLYTRAP -->
+    <section class="plant-section">
+        <div class="plant-header">
+            <h2 class="plant-name venus">Venus Flytrap</h2>
+            <div class="graphic-container">
+                <div class="bubble-bg"></div>
+                <!-- Inline SVG of Venus Flytrap -->
+                <svg class="plant-illustration" viewBox="0 0 200 200">
+                    <!-- Stem -->
+                    <path d="M100 120 Q105 160 100 190" fill="none" stroke="#689f38" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M110 130 Q130 150 140 180" fill="none" stroke="#7cb342" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M90 130 Q70 150 60 180" fill="none" stroke="#7cb342" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Leaves / Traps -->
+                    <!-- Center main trap -->
+                    <g transform="translate(100, 100) scale(0.9)">
+                        <!-- Right Lobe -->
+                        <path d="M0 0 C40 -50 70 -10 50 30 C30 50 0 20 0 0" fill="#a8e063" stroke="#558b2f" stroke-width="3"/>
+                        <path d="M5 5 C30 -30 50 -10 40 20 C30 35 10 15 5 5" fill="#ff7597"/>
+                        <!-- Left Lobe -->
+                        <path d="M0 0 C-40 -50 -70 -10 -50 30 C-30 50 0 20 0 0" fill="#a8e063" stroke="#558b2f" stroke-width="3"/>
+                        <path d="M-5 5 C-30 -30 -50 -10 -40 20 C-30 35 -10 15 -5 5" fill="#ff7597"/>
+                        <!-- Spikes / Teeth -->
+                        <path d="M35 -27 L42 -37 L30 -22 L35 -34 L23 -15 L26 -25 L15 -7 L15 -17 L5 0 L2 -10" fill="none" stroke="#8bc34a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M-35 -27 L-42 -37 L-30 -22 L-35 -34 L-23 -15 L-26 -25 L-15 -7 L-15 -17 L-5 0 L-2 -10" fill="none" stroke="#8bc34a" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Trigger Hairs -->
+                        <line x1="15" y1="5" x2="18" y2="-2" stroke="#d32f2f" stroke-width="1.5"/>
+                        <line x1="22" y1="12" x2="27" y2="7" stroke="#d32f2f" stroke-width="1.5"/>
+                        <line x1="-15" y1="5" x2="-18" y2="-2" stroke="#d32f2f" stroke-width="1.5"/>
+                        <line x1="-22" y1="12" x2="-27" y2="7" stroke="#d32f2f" stroke-width="1.5"/>
+                    </g>
+                    <!-- Small Side Trap Left -->
+                    <g transform="translate(60, 130) rotate(-40) scale(0.6)">
+                        <path d="M0 0 C30 -40 50 -10 40 20 C25 35 0 15 0 0" fill="#8bc34a"/>
+                        <path d="M3 3 C20 -25 35 -10 30 15 C20 25 5 10 3 3" fill="#ff8da1"/>
+                        <path d="M0 0 C-30 -40 -50 -10 -40 20 C-25 35 0 15 0 0" fill="#8bc34a"/>
+                        <path d="M-3 3 C-20 -25 -35 -10 -30 15 C-20 25 -5 10 -3 3" fill="#ff8da1"/>
+                    </g>
+                    <!-- Small Side Trap Right -->
+                    <g transform="translate(140, 130) rotate(40) scale(0.6)">
+                        <path d="M0 0 C30 -40 50 -10 40 20 C25 35 0 15 0 0" fill="#8bc34a"/>
+                        <path d="M3 3 C20 -25 35 -10 30 15 C20 25 5 10 3 3" fill="#ff8da1"/>
+                        <path d="M0 0 C-30 -40 -50 -10 -40 20 C-25 35 0 15 0 0" fill="#8bc34a"/>
+                        <path d="M-3 3 C-20 -25 -35 -10 -30 15 C-20 25 -5 10 -3 3" fill="#ff8da1"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div class="details-card venus-card">
+            <div class="info-group">
+                <h3 class="info-title">Characteristics</h3>
+                <ul class="info-list">
+                    <li>Traps insects by snapping its two-lobed leaves shut.</li>
+                    <li>The trap closes in about 0.1 seconds after its trigger hairs are touched twice.</li>
+                    <li>One of the world's most well-known carnivorous plants.</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Habitat</h3>
+                <ul class="info-list">
+                    <li>Native to the wetlands of North and South Carolina, USA.</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Care</h3>
+                <ul class="info-list">
+                    <li>Grow in a sunny location.</li>
+                    <li>Keep the pot standing in shallow water (tray watering).</li>
+                    <li>Use rainwater, distilled water, or purified water.</li>
+                    <li>Allow the plant to go dormant during winter.</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Fun Fact</h3>
+                <p class="info-text">A trap can only close a limited number of times before it dies and is replaced by a new one.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SUNDEW -->
+    <section class="plant-section">
+        <div class="plant-header">
+            <h2 class="plant-name sundew">Sundew</h2>
+            <div class="graphic-container">
+                <div class="bubble-bg"></div>
+                <!-- Inline SVG of Sundew -->
+                <svg class="plant-illustration" viewBox="0 0 200 200">
+                    <!-- Main Stems -->
+                    <path d="M100 190 C100 150 70 120 70 90" fill="none" stroke="#7cb342" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M100 190 C110 140 140 110 130 75" fill="none" stroke="#7cb342" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M100 190 C100 150 100 100 100 60" fill="none" stroke="#7cb342" stroke-width="5" stroke-linecap="round"/>
+                    
+                    <!-- Tentacles on Center Leaf -->
+                    <g transform="translate(100, 60)">
+                        <circle cx="0" cy="0" r="10" fill="#8bc34a"/>
+                        <!-- Red glandular hairs with dew droplets -->
+                        <path d="M0 -10 L0 -25" stroke="#e91e63" stroke-width="2"/> <circle cx="0" cy="-25" r="4" fill="#ff4081" opacity="0.9"/> <circle cx="0" cy="-25" r="2" fill="#fff"/>
+                        <path d="M8 -6 L20 -15" stroke="#e91e63" stroke-width="2"/> <circle cx="20" cy="-15" r="4" fill="#ff4081" opacity="0.9"/> <circle cx="20" cy="-15" r="2" fill="#fff"/>
+                        <path d="M10 0 L25 0" stroke="#e91e63" stroke-width="2"/> <circle cx="25" cy="0" r="4" fill="#ff4081" opacity="0.9"/> <circle cx="25" cy="0" r="2" fill="#fff"/>
+                        <path d="M8 6 L20 15" stroke="#e91e63" stroke-width="2"/> <circle cx="20" cy="15" r="4" fill="#ff4081" opacity="0.9"/> <circle cx="20" cy="15" r="2" fill="#fff"/>
+                        <path d="M-8 -6 L-20 -15" stroke="#e91e63" stroke-width="2"/> <circle cx="-20" cy="-15" r="4" fill="#ff4081" opacity="0.9"/> <circle cx="-20" cy="-15" r="2" fill="#fff"/>
+                        <path d="M-10 0 L-25 0" stroke="#e91e63" stroke-width="2"/> <circle cx="-25" cy="0" r="4" fill="#ff4081" opacity="0.9"/> <circle cx="-25" cy="0" r="2" fill="#fff"/>
+                        <path d="M-8 6 L-20 15" stroke="#e91e63" stroke-width="2"/> <circle cx="-20" cy="15" r="4" fill="#ff4081" opacity="0.9"/> <circle cx="-20" cy="15" r="2" fill="#fff"/>
+                    </g>
+
+                    <!-- Left Leaf -->
+                    <g transform="translate(70, 90) rotate(-20)">
+                        <circle cx="0" cy="0" r="10" fill="#8bc34a"/>
+                        <path d="M0 -10 L0 -22" stroke="#e91e63" stroke-width="2"/> <circle cx="0" cy="-22" r="4" fill="#ff4081" opacity="0.9"/>
+                        <path d="M8 -6 L18 -13" stroke="#e91e63" stroke-width="2"/> <circle cx="18" cy="-13" r="4" fill="#ff4081" opacity="0.9"/>
+                        <path d="M10 0 L22 0" stroke="#e91e63" stroke-width="2"/> <circle cx="22" cy="0" r="4" fill="#ff4081" opacity="0.9"/>
+                        <path d="M-8 -6 L-18 -13" stroke="#e91e63" stroke-width="2"/> <circle cx="-18" cy="-13" r="4" fill="#ff4081" opacity="0.9"/>
+                        <path d="M-10 0 L-22 0" stroke="#e91e63" stroke-width="2"/> <circle cx="-22" cy="0" r="4" fill="#ff4081" opacity="0.9"/>
+                    </g>
+
+                    <!-- Right Leaf -->
+                    <g transform="translate(130, 75) rotate(25)">
+                        <circle cx="0" cy="0" r="10" fill="#8bc34a"/>
+                        <path d="M0 -10 L0 -22" stroke="#e91e63" stroke-width="2"/> <circle cx="0" cy="-22" r="4" fill="#ff4081" opacity="0.9"/>
+                        <path d="M8 -6 L18 -13" stroke="#e91e63" stroke-width="2"/> <circle cx="18" cy="-13" r="4" fill="#ff4081" opacity="0.9"/>
+                        <path d="M10 0 L22 0" stroke="#e91e63" stroke-width="2"/> <circle cx="22" cy="0" r="4" fill="#ff4081" opacity="0.9"/>
+                        <path d="M-8 -6 L-18 -13" stroke="#e91e63" stroke-width="2"/> <circle cx="-18" cy="-13" r="4" fill="#ff4081" opacity="0.9"/>
+                        <path d="M-10 0 L-22 0" stroke="#e91e63" stroke-width="2"/> <circle cx="-22" cy="0" r="4" fill="#ff4081" opacity="0.9"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div class="details-card sundew-card">
+            <div class="info-group">
+                <h3 class="info-title">Characteristics</h3>
+                <ul class="info-list">
+                    <li>Traps insects with sticky glandular hairs on its leaves.</li>
+                    <li>The tentacles slowly curl around the prey after it gets stuck.</li>
+                    <li>One of the most widespread carnivorous plant genera in the world.</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Habitat</h3>
+                <ul class="info-list">
+                    <li>Found in wetlands, bogs, and marshes across every continent except Antarctica.</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Care</h3>
+                <ul class="info-list">
+                    <li>Grow in a sunny location.</li>
+                    <li>Keep the pot standing in shallow water (tray watering).</li>
+                    <li>Use rainwater, distilled water, or purified water.</li>
+                    <li>Avoid fertilizing the soil.</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Fun Fact</h3>
+                <p class="info-text">The sticky droplets on its leaves look like morning dew, which is how the plant got its name.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PITCHER PLANT -->
+    <!-- Fixed the copied content bug in the original design and replaced it with actual Sarracenia/Nepenthes correct details -->
+    <section class="plant-section">
+        <div class="plant-header">
+            <h2 class="plant-name pitcher">Pitcher Plant</h2>
+            <div class="graphic-container">
+                <div class="bubble-bg"></div>
+                <!-- Inline SVG of Pitcher Plant -->
+                <svg class="plant-illustration" viewBox="0 0 200 200">
+                    <!-- Stem -->
+                    <path d="M100 180 C100 150 90 120 90 90" fill="none" stroke="#7cb342" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M90 90 Q120 80 130 50" fill="none" stroke="#8bc34a" stroke-width="4" stroke-linecap="round"/>
+                    
+                    <!-- Nepenthes Pitcher Body -->
+                    <g transform="translate(100, 100)">
+                        <!-- Back Rim -->
+                        <ellipse cx="15" cy="-20" rx="20" ry="8" fill="#c62828" />
+                        <!-- Inside shadow -->
+                        <path d="M-5 -20 A20 8 0 0 0 35 -20 L30 30 C25 50 5 50 -5 30 Z" fill="#3e2723" />
+                        <!-- Pitcher Body -->
+                        <path d="M-5 -20 C-15 10 -10 40 5 55 C15 65 30 55 35 30 C40 10 35 -20 35 -20" fill="url(#pitcher-grad)" stroke="#2e7d32" stroke-width="2"/>
+                        <!-- Front Rim -->
+                        <path d="M-5 -20 A20 8 0 0 0 35 -20" fill="none" stroke="#b71c1c" stroke-width="5" stroke-linecap="round"/>
+                        
+                        <!-- Lid -->
+                        <path d="M-10 -25 C-12 -45 25 -45 30 -25 C15 -28 -2 -28 -10 -25" fill="#fdd835" stroke="#f57f17" stroke-width="2"/>
+                        
+                        <!-- Tendril curl at the bottom of pitcher -->
+                        <path d="M15 62 Q10 80 5 90" fill="none" stroke="#7cb342" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                    
+                    <!-- Leaf -->
+                    <path d="M90 95 C60 110 40 120 20 110 C35 135 70 125 90 112" fill="#8bc34a" stroke="#558b2f" stroke-width="2"/>
+
+                    <!-- Gradient Definition for Pitcher -->
+                    <defs>
+                        <linearGradient id="pitcher-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fff59d" />
+                            <stop offset="60%" stop-color="#ffb74d" />
+                            <stop offset="100%" stop-color="#e53935" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+
+        <div class="details-card pitcher-card">
+            <div class="info-group">
+                <h3 class="info-title">Characteristics</h3>
+                <ul class="info-list">
+                    <li>Traps insects using a deep cavity filled with digestive liquid (pitfall trap).</li>
+                    <li>The slippery rim (peristome) causes insects to lose their footing and fall inside.</li>
+                    <li>Features a lid that keeps out rainwater, preventing the digestive fluid from diluting.</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Habitat</h3>
+                <ul class="info-list">
+                    <li>Mainly native to tropical rainforests of Southeast Asia (such as Borneo and Sumatra).</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Care</h3>
+                <ul class="info-list">
+                    <li>Grow in bright, indirect sunlight with high levels of humidity.</li>
+                    <li>Keep the soil moist but ensure proper drainage to prevent root rot.</li>
+                    <li>Use rainwater, distilled water, or purified water.</li>
+                    <li>Maintain warm temperatures throughout the year.</li>
+                </ul>
+            </div>
+
+            <div class="info-group">
+                <h3 class="info-title">Fun Fact</h3>
+                <p class="info-text">Some larger pitcher plant species can trap and digest small vertebrates like frogs, lizards, and even mice!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <nav class="footer-nav">
+        <button class="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">TOP</button>
+    </nav>
+
+</body>
+</html>
