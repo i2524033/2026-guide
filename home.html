@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why Carnivorous Plants Eat Insects? - CARNIPEDIA</title>
+    <!-- CSSファイル名を home.css に合わせています -->
+    <link rel="stylesheet" href="home.css" />
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <!-- ヘッダー（ロゴ） -->
+      <header class="header">
+        <div class="logo-container">
+          <!-- logo2.png に差し替え -->
+          <img src="img/logo2.png" alt="CARNIPEDIA" class="logo-img" />
+        </div>
+      </header>
+
+      <!-- セクション1：イントロ -->
+      <section class="section-intro">
+        <h1 class="intro-title js-animate">
+          Why Do Carnivorous
+          <br />
+          Plants Eat Insects?
+        </h1>
+        <p class="intro-desc js-animate">
+          To survive in nutrient-poor environments,
+          <br />
+          carnivorous plants have evolved their leaves
+          <br />
+          into specialize traps and digestive organs.
+        </p>
+
+        <!-- グラフ画像 -->
+        <figure class="graph-wrapper js-animate">
+          <img src="img/graph.png" alt="栄養吸収のピラミッドグラフ" class="graph-image" />
+        </figure>
+      </section>
+
+      <!-- セクション2：育成条件 -->
+      <section class="section-conditions">
+        <!-- 紫の植物画像 -->
+        <img src="img/murasaki.png" alt="" class="bg-purple-plant js-animate" aria-hidden="true" />
+
+        <h2 class="conditions-title js-animate">
+          What Are the Key Conditions for
+          <br />
+          Growing Carnivorous Plants?
+        </h2>
+
+        <div class="conditions-list">
+          <!-- 条件1：Light -->
+          <article class="condition-card js-animate">
+            <div class="card-text card-text-green">
+              <h3>Light</h3>
+              <p>
+                Grow in a bright location with
+                <br />
+                ample sunlight.
+              </p>
+            </div>
+            <div class="card-icon card-icon-pink">
+              <img src="img/Sun.png" alt="Sun Icon" />
+            </div>
+          </article>
+
+          <!-- 条件2：Watering -->
+          <article class="condition-card reverse js-animate">
+            <div class="card-text card-text-light">
+              <h3>Watering</h3>
+              <p>
+                Keep the soil or moss consistently moist
+                <br />
+                and do not allow it to dry out.
+              </p>
+            </div>
+            <div class="card-icon card-icon-pinkish">
+              <img src="img/mizu.png" alt="Water Icon" />
+            </div>
+          </article>
+
+          <!-- 条件3：Environment -->
+          <article class="condition-card js-animate">
+            <div class="card-text card-text-green">
+              <h3>Environment</h3>
+              <p>
+                Maintain appropriate temperature and
+                <br />
+                humidity levels.
+              </p>
+            </div>
+            <div class="card-icon card-icon-pink">
+              <img src="img/Vector.png" alt="Temperature Icon" />
+            </div>
+          </article>
+
+          <!-- 条件4：Dormancy -->
+          <article class="condition-card reverse js-animate">
+            <div class="card-text card-text-light">
+              <h3>Dormancy</h3>
+              <p>
+                Some species require a winter dormancy
+                <br />
+                period. Respect their natural growth
+                <br />
+                cycle for healthy development.
+              </p>
+            </div>
+            <div class="card-icon card-icon-pinkish">
+              <img src="img/kusa.png" alt="Leaf Icon" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- home.html のボタン部分 -->
+      <section class="section-action">
+        <a href="home2.html" class="view-btn">
+          View Encyclopedia
+          <span class="arrow">→</span>
+        </a>
+      </section>
+    </div>
+
+    <!-- JavaScriptをここに直接記述しています -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const animateElements = document.querySelectorAll(".js-animate");
+
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px 0px -10% 0px",
+          threshold: 0,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-active");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        animateElements.forEach((el) => {
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
+</html>

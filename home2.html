@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top 3 Popular Species - CARNIPEDIA</title>
+    <link rel="stylesheet" href="home2.css" />
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <!-- ヘッダー（ロゴ） -->
+      <header class="header">
+        <div class="logo-container">
+          <img src="img/logo.png" alt="CARNIPEDIA Logo" class="logo-img" />
+        </div>
+      </header>
+
+      <!-- ページタイトル -->
+      <section class="section-hero text-center">
+        <h1 class="page-title js-animate">
+          Carnivorous Plant
+          <br />
+          Encyclopedia
+          <br />
+          <span class="sub-title">Top 3 Popular Species</span>
+        </h1>
+      </section>
+
+      <main class="content-container">
+        <!-- =========================================
+             1. Venus Flytrap (ハエトリソウ)
+        ========================================= -->
+        <section class="species-card js-animate">
+          <h2 class="species-title title-pink">Venus Flytrap</h2>
+
+          <!-- メイン画像エリア -->
+          <div class="image-wrapper bg-circle-teal">
+            <img src="img/1.png" alt="Venus Flytrap" class="species-img" />
+          </div>
+
+          <!-- 解説カード -->
+          <div class="info-card card-pink">
+            <h3>Characteristics</h3>
+            <ul>
+              <li>Traps insects by snapping its two-lobed leaves shut.</li>
+              <li>The trap closes in about 0.1 seconds after its trigger hairs are touched twice.</li>
+              <li>One of the world's most well-known carnivorous plants.</li>
+            </ul>
+
+            <h3>Habitat</h3>
+            <ul>
+              <li>Native to the wetlands of North and South Carolina, USA.</li>
+            </ul>
+
+            <h3>Care</h3>
+            <ul>
+              <li>Grow in a sunny location.</li>
+              <li>Keep the pot standing in shallow water (tray watering).</li>
+              <li>Use rainwater, distilled water, or purified water.</li>
+              <li>Allow the plant to go dormant during winter.</li>
+            </ul>
+
+            <h3>Fun Fact</h3>
+            <p>A trap can only close a limited number of times before it dies and is replaced by a new one.</p>
+          </div>
+        </section>
+
+        <!-- =========================================
+             2. Sundew (モウセンゴケ)
+        ========================================= -->
+        <section class="species-card js-animate">
+          <h2 class="species-title title-blue underline-blue">Sundew</h2>
+
+          <!-- メイン画像エリア -->
+          <div class="image-wrapper bg-circle-green">
+            <img src="img/2.png" alt="Sundew" class="species-img" />
+          </div>
+
+          <!-- 解説カード -->
+          <div class="info-card card-mint">
+            <h3>Characteristics</h3>
+            <ul>
+              <li>Traps insects with sticky glandular hairs on its leaves.</li>
+              <li>The tentacles slowly curl around the prey after it gets stuck.</li>
+              <li>One of the most widespread carnivorous plant genera in the world.</li>
+            </ul>
+
+            <h3>Habitat</h3>
+            <ul>
+              <li>Found in wetlands, bogs, and marshes across every continent except Antarctica.</li>
+            </ul>
+
+            <h3>Care</h3>
+            <ul>
+              <li>Grow in a sunny location.</li>
+              <li>Keep the pot standing in shallow water (tray watering).</li>
+              <li>Use rainwater, distilled water, or purified water.</li>
+              <li>Avoid fertilizing the soil.</li>
+            </ul>
+
+            <h3>Fun Fact</h3>
+            <p>The sticky droplets on its leaves look like morning dew, which is how the plant got its name.</p>
+          </div>
+        </section>
+
+        <!-- =========================================
+             3. Pitcher Plant (ウツボカズラ)
+        ========================================= -->
+        <section class="species-card js-animate">
+          <h2 class="species-title title-purple">Pitcher Plant</h2>
+
+          <!-- メイン画像エリア -->
+          <div class="image-wrapper bg-circle-blue">
+            <img src="img/3.png" alt="Pitcher Plant" class="species-img" />
+          </div>
+
+          <!-- 解説カード -->
+          <div class="info-card card-pink">
+            <h3>Characteristics</h3>
+            <ul>
+              <li>Traps insects using a deep cavity filled with digestive liquid.</li>
+              <li>Slippery rims prevent insects from climbing back out once they fall in.</li>
+              <li>Varies greatly in size and shape depending on the species.</li>
+            </ul>
+
+            <h3>Habitat</h3>
+            <ul>
+              <li>Native to tropical regions, including Southeast Asia and Madagascar.</li>
+            </ul>
+
+            <h3>Care</h3>
+            <ul>
+              <li>Provide bright, indirect sunlight.</li>
+              <li>Maintain high humidity and keep the soil consistently damp.</li>
+              <li>Protect from cold temperatures during winter.</li>
+            </ul>
+
+            <h3>Fun Fact</h3>
+            <p>
+              Some large pitcher plants can hold up to two liters of water and have been known to trap small frogs or
+              insects!
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <!-- home2.html のボタン部分 -->
+      <footer class="footer-action">
+        <a href="index.html" class="top-btn">TOP</a>
+      </footer>
+    </div>
+
+    <!-- アニメーション用スクリプト -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const animateElements = document.querySelectorAll(".js-animate");
+
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px 0px -10% 0px",
+          threshold: 0,
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-active");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        animateElements.forEach((el) => {
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
+</html>

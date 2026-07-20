@@ -1,0 +1,178 @@
+/* =========================================
+   カスタムプロパティ（変数）
+========================================= */
+:root {
+  --color-bg-light: #f2fcf5; /* 全体の背景（薄いミントグリーン） */
+  --color-card-bg: #228269; /* カードのベース緑 */
+  --color-card-grad: linear-gradient(135deg, #228269 0%, #30b89b 100%);
+  --color-text-white: #ffffff;
+  --color-text-purple: #a578cc; /* ボタンテキストの紫 */
+  --color-text-dark: #1b4b3b; /* ロゴなどの濃い緑 */
+}
+
+/* =========================================
+   ベース設定
+========================================= */
+body {
+  margin: 0;
+  background-color: var(--color-bg-light);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* =========================================
+   ヒーローセクション全体
+========================================= */
+.hero-section {
+  position: relative;
+  min-height: 80vh;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ロゴ */
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.logo-icon {
+  margin-bottom: 8px;
+}
+
+.logo-text {
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  color: var(--color-text-dark);
+}
+
+/* =========================================
+   メインカード
+========================================= */
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card-grad);
+  border-radius: 40px;
+  /* 画像のはみ出しを許可するため visible に変更 */
+  overflow: visible;
+  box-shadow: 0 20px 40px rgba(34, 130, 105, 0.15);
+  flex: 1;
+}
+
+/* PC向けのレイアウト（画面幅が768px以上の場合） */
+@media (min-width: 768px) {
+  .hero-card {
+    flex-direction: row;
+    /* stretch に変更し、画像エリアがカードの下端まで届くようにする */
+    align-items: stretch;
+    border-top-left-radius: 120px; /* 左上を大きく丸めるデザイン */
+    margin-left: 100px; /* ロゴエリアとの余白を調整 */
+  }
+}
+
+/* 画像エリア */
+.hero-image-wrapper {
+  margin: 0;
+  flex: 0;
+  display: flex;
+  /* 左寄せ＆下寄せにして、緑の枠の左下に画像を配置 */
+}
+
+.hero-image {
+  width: 1200px;
+  height: auto;
+
+  margin-top: 20%;
+}
+
+/* =========================================
+   テキスト＆アクションエリア
+========================================= */
+.hero-content {
+  flex: 1;
+  padding: 40px;
+  color: var(--color-text-white);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* 食虫植物 */
+.hero-subtitle-jp {
+  font-size: 1.5rem;
+  letter-spacing: 0.35em;
+  margin: 0 0 18px 0;
+  font-weight: normal;
+}
+
+/* メインタイトル */
+.hero-title {
+  font-size: 4.5rem;
+  line-height: 1.05;
+  margin: 0 0 28px 0;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* 説明文 */
+.hero-description {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin: 0 0 50px 0;
+  color: #d1f4e9;
+  text-decoration: underline;
+  text-decoration-color: #6bb0e0;
+  text-underline-offset: 4px;
+}
+
+/* =========================================
+   「Explore Now」ボタン
+========================================= */
+.explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background-color: var(--color-text-white);
+  color: var(--color-text-purple);
+  text-decoration: none;
+  font-size: 1.8rem;
+  font-weight: bold;
+  padding: 20px 60px;
+  border-radius: 50px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.explore-btn .arrow {
+  font-size: 2rem;
+  transition: transform 0.2s ease;
+}
+
+.explore-btn .arrow {
+  font-size: 1.75rem;
+  transition: transform 0.2s ease;
+}
+
+/* ホバー時のアクション */
+.explore-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.explore-btn:hover .arrow {
+  transform: translateX(4px); /* 矢印が右に少し動く */
+}
+/* ロゴ画像のサイズ調整 */
+.logo-img {
+  height: 70px; /* 💡お好みの大きさに合わせて数字を変更してください */
+  width: auto;
+}
